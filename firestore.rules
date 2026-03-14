@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // Collection: schedules
+    // Fields:
+    //   - uid: string (required) - Owner ID
+    //   - title: string (required) - Task title
+    //   - description: string (optional) - Task details
+    //   - startDate: string (required) - YYYY-MM-DD
+    //   - endDate: string (required) - YYYY-MM-DD
+    //   - completed: bool (required)
+    //   - createdAt: string (optional) - ISO date
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function isValidSchedule(data) {
+      return data.uid is string &&
+             data.title is string && data.title.size() > 0 && data.title.size() < 200 &&
+             data.startDate is string && data.startDate.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+             data.endDate is string && data.endDate.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+             data.completed is bool;
+    }
+
+    match /schedules/{scheduleId} {
+      allow read: if isAuthenticated() && resource.data.uid == request.auth.uid;
+      allow create: if isAuthenticated() && 
+                      isValidSchedule(request.resource.data) && 
+                      request.resource.data.uid == request.auth.uid;
+      allow update: if isAuthenticated() && 
+                      isOwner(resource.data.uid) &&
+                      isValidSchedule(request.resource.data) &&
+                      request.resource.data.uid == resource.data.uid;
+      allow delete: if isAuthenticated() && isOwner(resource.data.uid);
+    }
+    
+    match /users/{userId} {
+      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+    }
+  }
+}

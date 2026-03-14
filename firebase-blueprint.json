@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "schedule": {
+      "title": "Schedule",
+      "description": "A user's schedule item or todo task",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The user ID who owns this schedule"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the schedule"
+        },
+        "description": {
+          "type": "string",
+          "description": "Additional details about the schedule"
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The start date of the schedule (YYYY-MM-DD)"
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date",
+          "description": "The deadline or end date of the schedule (YYYY-MM-DD)"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the task is completed"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the schedule was created"
+        }
+      },
+      "required": ["uid", "title", "startDate", "endDate", "completed"]
+    }
+  },
+  "firestore": {
+    "schedules": {
+      "schema": "schedule",
+      "description": "Collection of user schedules"
+    }
+  }
+}

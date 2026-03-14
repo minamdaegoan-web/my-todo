@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sakura-light: #fff5f7;
+  --color-sakura-pink: #ffb7c5;
+  --color-sakura-deep: #ff8fa3;
+  --color-sakura-accent: #ff4d6d;
+  --color-lavender-light: #f8f7ff;
+  --color-lavender-soft: #f3f0ff;
+}
+
+body {
+  @apply bg-sakura-light text-gray-800 font-sans;
+}
+
+.glass-card {
+  @apply bg-sakura-light/80 backdrop-blur-md border border-white/20 shadow-xl rounded-2xl;
+}
+
+.btn-sakura {
+  @apply bg-sakura-pink hover:bg-sakura-deep text-white font-medium py-2 px-4 rounded-lg transition-all shadow-md active:scale-95;
+}
+
+.input-sakura {
+  @apply border-2 border-sakura-pink/30 focus:border-sakura-pink outline-none rounded-lg px-3 py-2 bg-sakura-light/50 transition-all;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffb7c5;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff8fa3;
+}
+
